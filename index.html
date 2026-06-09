@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffe0e6,#fff5f7);
+    overflow:hidden;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+h1{
+    color:#e63973;
+    margin-bottom:15px;
+}
+
+h2{
+    margin-top:25px;
+    color:#444;
+}
+
+p{
+    color:#555;
+    line-height:1.7;
+    font-size:18px;
+}
+
+.buttons{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+button{
+    border:none;
+    padding:14px 28px;
+    border-radius:999px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.2s;
+}
+
+#yesBtn{
+    background:#ff4d6d;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.08);
+}
+
+#noBtn{
+    background:#e9ecef;
+    color:#333;
+    position:fixed;
+}
+
+#message{
+    display:none;
+    margin-top:25px;
+    padding:20px;
+    border-radius:15px;
+    background:#fff0f3;
+}
+
+.heart{
+    font-size:55px;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.15);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>I'm Sorry ❤️</h1>
+
+    <p>
+        I've been constantly thinking about our argument and I know I could have definitely handled things better.
+        I'm sorry for the things I said and for the way I reacted.
+        In however little time I've known you, you mean a lot to me, and hurting you was never my intention.
+        That night whatever happened was purely because of my emotions got the better of me.
+        I ignored the fact that you had a fast the next morning, the fact you had a fever as well, and i am truly sorry for that
+    </p>
+
+    <p style="margin-top:15px;">
+        I care about us more than I care about being right.
+        I hope you'll give me a chance to make things right aur ek galti to sabko allowed hoti h.
+    </p>
+
+    <h2>Will you forgive me?</h2>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+
+    <div id="message">
+        <div class="heart">❤️</div>
+        <h2>Thank You ❤️</h2>
+        <p>
+            Thank you for giving me another chance.
+            I promise to do better, listen better, and communicate better.
+        </p>
+    </div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+
+const messages = [
+    "No 😢",
+    "Are you sure? 🥺",
+    "Really? 💔",
+    "Please? 🥹",
+    "Give me a chance ❤️",
+    "Don't click that 😭",
+    "Pretty please? 🥰",
+    "I miss you ❤️"
+];
+
+let initialized = false;
+let index = 0;
+
+document.addEventListener("mousemove",(e)=>{
+
+    const rect = noBtn.getBoundingClientRect();
+
+    if(!initialized){
+        noBtn.style.left = rect.left + "px";
+        noBtn.style.top = rect.top + "px";
+        initialized = true;
+        return;
+    }
+
+    const centerX = rect.left + rect.width/2;
+    const centerY = rect.top + rect.height/2;
+
+    const distance = Math.hypot(
+        e.clientX - centerX,
+        e.clientY - centerY
+    );
+
+    if(distance < 120){
+
+        const maxX = window.innerWidth - rect.width - 20;
+        const maxY = window.innerHeight - rect.height - 20;
+
+        noBtn.style.left = Math.random() * maxX + "px";
+        noBtn.style.top = Math.random() * maxY + "px";
+
+        index = (index + 1) % messages.length;
+        noBtn.textContent = messages[index];
+    }
+});
+
+document.getElementById("yesBtn").addEventListener("click",()=>{
+
+    document.getElementById("message").style.display="block";
+
+    window.open(
+        "https://wa.me/YOURNUMBER?text=I%20forgive%20you%20❤️",
+        "_blank"
+    );
+});
+
+</script>
+
+</body>
+</html>
